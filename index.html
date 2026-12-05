@@ -3,51 +3,67 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <title>Sri Utami - Software Quality Assurance</title>
 <style>
   :root {
-    --ink: #1f2933;
-    --muted: #5b6770;
-    --line: #dde2e6;
-    --accent: #0f766e;
-    --bg: #ffffff;
+    --green: #14332e; --ink: #1d2b29; --muted: #5d6b68; --line: #d9e0dd;
+    --gold: #e3b25a; --accent: #1f6f62; --bg: #f7f8f6;
+    --serif: "Fraunces", Georgia, "Times New Roman", serif;
+    --sans: "Plus Jakarta Sans", -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   }
   * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--ink);
-    font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    line-height: 1.6;
-  }
-  main { max-width: 720px; margin: 0 auto; padding: 48px 20px 64px; }
-  h1, h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 700; }
-  h1 { font-size: 2.2rem; margin: 0 0 4px; }
-  h2 { font-size: 1.25rem; margin: 40px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
-  h3 { font-size: 1rem; margin: 0; }
-  .role { color: var(--accent); font-size: 1.1rem; margin: 0 0 12px; }
-  .contact { color: var(--muted); font-size: 0.95rem; }
-  .contact a { color: var(--accent); }
-  .job { margin-bottom: 22px; }
-  .meta { color: var(--muted); font-size: 0.9rem; margin: 0 0 6px; }
-  h4 { font-size: 0.95rem; margin: 0; }
-  .project { margin: 16px 0 0; padding-left: 14px; border-left: 2px solid var(--line); }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); line-height: 1.65; }
+  a { color: var(--accent); }
+  a:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+
+  .hero { background: var(--green); color: #eef3f1; }
+  .hero-in { max-width: 1040px; margin: 0 auto; padding: 56px 24px 44px; display: flex; flex-wrap: wrap; gap: 36px 56px; align-items: flex-end; justify-content: space-between; }
+  .hero h1 { font-family: var(--serif); font-size: clamp(2.6rem, 7vw, 4rem); line-height: 1.05; margin: 0 0 8px; letter-spacing: -0.01em; }
+  .role { color: var(--gold); font-size: 1.15rem; margin: 0 0 16px; }
+  .contact { font-size: 0.95rem; margin: 0; color: #c9d6d2; }
+  .contact a { color: #eef3f1; }
+  .button { display: inline-block; margin-top: 20px; padding: 9px 18px; background: var(--gold); color: var(--green); font-weight: 600; text-decoration: none; border-radius: 4px; font-size: 0.95rem; }
+  .photo { width: 128px; height: 128px; border-radius: 50%; object-fit: cover; margin-bottom: 18px; border: 3px solid var(--gold); }
+  .facts { list-style: none; margin: 0; padding: 0; display: flex; gap: 0; flex-wrap: wrap; }
+  .facts li { padding: 0 24px; border-left: 1px solid rgba(238,243,241,.25); max-width: 190px; font-size: 0.85rem; line-height: 1.4; color: #c9d6d2; margin: 0; }
+  .facts li:first-child { border-left: 0; padding-left: 0; }
+  .facts b { display: block; font-family: var(--serif); font-size: 1.9rem; color: var(--gold); line-height: 1.2; font-weight: 700; }
+
+  .layout { max-width: 1040px; margin: 0 auto; padding: 48px 24px 72px; display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 56px; }
+  h2 { font-family: var(--serif); font-size: 1.45rem; margin: 0 0 16px; }
+  h2::after { content: ""; display: block; width: 32px; height: 3px; background: var(--gold); margin-top: 6px; }
+  section { margin-bottom: 40px; }
+  h3 { font-size: 1.02rem; margin: 0; }
+  h4 { font-size: 0.95rem; margin: 0; color: var(--accent); }
+  .meta { color: var(--muted); font-size: 0.88rem; margin: 0 0 6px; }
   ul { margin: 6px 0 0; padding-left: 20px; }
-  li { margin-bottom: 4px; }
-  .skills { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; list-style: none; }
-  .skills li { border: 1px solid var(--line); border-radius: 6px; padding: 3px 10px; font-size: 0.9rem; margin: 0; }
-  .button {
-    display: inline-block; margin-top: 16px; padding: 8px 16px;
-    background: var(--accent); color: #fff; text-decoration: none; border-radius: 6px; font-size: 0.95rem;
-  }
-  .button:focus-visible, a:focus-visible { outline: 3px solid #f59e0b; outline-offset: 2px; }
-  @media print { .button { display: none; } main { padding-top: 0; } }
+  li { margin-bottom: 5px; }
+
+  .col-main .job { position: relative; padding: 0 0 8px 24px; margin-bottom: 26px; border-left: 2px solid var(--line); }
+  .col-main .job::before { content: ""; position: absolute; left: -7px; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: var(--green); border: 2px solid var(--bg); box-shadow: 0 0 0 2px var(--gold); }
+  .project { margin: 16px 0 0; }
+  .job h3 { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 12px; }
+  .logo { height: 30px; width: auto; max-width: 96px; object-fit: contain; }
+  .bank-logos { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-top: 12px; }
+  .bank-logos .logo { height: 26px; max-width: 84px; }
+
+  aside .job { margin-bottom: 16px; }
+  .skills { display: flex; flex-wrap: wrap; gap: 6px; padding: 0; list-style: none; }
+  .skills li { background: #e8eeeb; border-radius: 4px; padding: 2px 9px; font-size: 0.82rem; margin: 0; }
+
+  @media (max-width: 860px) { .layout { grid-template-columns: 1fr; gap: 8px; } .facts li { padding: 0 16px; } }
+  @media print { .button { display: none; } .hero { background: none; color: var(--ink); } .hero a, .contact { color: var(--ink); } .facts b, .role { color: var(--accent); } }
 </style>
 </head>
 <body>
-<main>
-
-  <header>
+<header class="hero">
+  <div class="hero-in">
+    <div>
+    <!-- FOTO (opsional): upload foto.jpg ke repo, lalu hapus tanda komentar di sekitar baris img di bawah -->
+    <!-- <img class="photo" src="foto.jpg" alt="Foto Sri Utami"> -->
     <h1>Sri Utami</h1>
     <p class="role">Software Quality Assurance</p>
     <p class="contact">
@@ -56,16 +72,29 @@
       <a href="https://www.linkedin.com/in/sri-utami-a3210b109/">linkedin.com/in/sri-utami-a3210b109</a>
     </p>
     <a class="button" href="CV_Sri_Utami_2026.pdf">Download PDF</a>
-  </header>
+    </div>
+    <ul class="facts">
+      <li><b>12</b>years in banking, multifinance, and insurance</li>
+      <li><b>97</b>APIs automated end to end in one loan flow</li>
+      <li><b>1 h to 3-5 min</b>to create one test data record</li>
+    </ul>
+  </div>
+</header>
 
+<main class="layout">
+
+  
+
+  <div class="col-main">
   <section>
     <h2>Summary</h2>
     <p>
-      Quality Assurance professional with over 10 years of experience in the Banking,
-      Multifinance, and Insurance sectors, including 6 years in Software Quality Assurance
+      Quality Assurance and Business Analysis professional with 12 years of experience in
+      Banking, Multifinance, and Insurance, including 8 years in Software Quality Assurance
       and 4 years as a Business Analyst. Experienced in end-to-end testing of loan systems,
-      API test automation (Postman, Mocha, Chai), and AI-assisted front-end automation
-      (Playwright). Holds a Bachelor's degree in English Literature.
+      API test automation (Postman, Mocha, Chai), AI-assisted front-end automation (Playwright),
+      handling production issues, and prioritizing work items. Open to QA and Product Operations
+      roles, remote or on-site, in any location.
     </p>
   </section>
 
@@ -73,8 +102,12 @@
     <h2>Experience</h2>
 
     <div class="job">
-      <h3>PT Moladin</h3>
+      <h3><img class="logo" src="logo-moladin.png" alt="Moladin logo" onerror="this.remove()">PT Moladin</h3>
       <p class="meta">May 2022 - Present</p>
+      <ul>
+        <li>Introduced test automation that cut the time to create one loan application test data record from about 1 hour of manual data entry to 3 to 5 minutes of running the automation. Regression testing is faster, so the team can focus on new features while automation covers existing ones.</li>
+        <li>Handle production issues and set priorities for work items.</li>
+      </ul>
 
       <div class="project">
         <h4>SQA Tester, Dana Tunai (cash loan application)</h4>
@@ -87,7 +120,7 @@
         <h4>SQA Engineer, Loan Origination System (car collateral)</h4>
         <ul>
           <li>Tested the full car-collateral loan flow: application, underwriting, installment calculator, disbursement, and integration with the loan management system.</li>
-          <li>Introduced backend test automation: built API collections in Postman and ran them with Mocha and Chai, asserting on API responses such as status 200.</li>
+          <li>Introduced backend test automation that runs all 97 APIs of an end-to-end loan application step by step: built API collections in Postman and ran them with Mocha and Chai, asserting on the response code of each API.</li>
           <li>Automation output includes the cURL requests and the responses received, which serve as test evidence.</li>
         </ul>
       </div>
@@ -104,39 +137,52 @@
         <h4>SQA Engineer, Loan Origination System (property collateral)</h4>
         <ul>
           <li>Tested the property-collateral loan flow: application, underwriting, appraisal integration, installment calculator, disbursement, and integration with the loan management system.</li>
-          <li>Designed backend API automation and added AI-assisted front-end automation: wrote test scenarios in Markdown (.md), had AI generate Playwright test specs from them, and ran the tests with video recordings of each run.</li>
+          <li>Designed backend API automation and added AI-assisted front-end automation: wrote test scenarios in Markdown (.md), had AI generate Playwright test specs from them, and ran the tests with video recordings of each run. The front-end automation covers all 20 stages (forms) of the end-to-end application process.</li>
         </ul>
       </div>
     </div>
 
     <div class="job">
-      <h3>SQA Tester, PT AXA Financial Indonesia</h3>
+      <h3><img class="logo" src="logo-axa.png" alt="AXA logo" onerror="this.remove()">SQA Tester, PT AXA Financial Indonesia</h3>
       <p class="meta">2020 - 2022</p>
       <ul>
         <li>Led maintenance and requirement assessment for insurance sales tools (DNA) and public information systems.</li>
-        <li>Performed functional and cross-platform (Android/iOS) testing to ensure a consistent user experience.</li>
+        <li>Performed functional and cross-platform testing on the latest 10 OS versions of both Android and iOS, catching issues before release such as apps force-closing on specific OS versions.</li>
       </ul>
     </div>
 
     <div class="job">
-      <h3>SQA Tester, PT Docotel Teknologi</h3>
+      <h3><img class="logo" src="logo-docotel.png" alt="Docotel logo" onerror="this.remove()">SQA Tester, PT Docotel Teknologi</h3>
       <p class="meta">2018 - 2020</p>
       <ul>
-        <li>Managed the full testing lifecycle for multiple government and multifinance applications.</li>
+        <li>Responsible for the full testing lifecycle across government applications: E-pasti, Beneficial Owner, Wasiat, Koperasi, KLHK (Ministry of Environment and Forestry), SIDBANKUM (Legal Aid Database Information System), Legalisasi, and PPNS (Civil Servant Investigators), as well as Mandala Multifinance, a loan application system.</li>
+        <li>Coordinated stress testing with the performance QA team for entry points likely to be accessed by many users at the same time.</li>
         <li>Conducted root cause analysis on production issues to improve overall system reliability.</li>
       </ul>
     </div>
 
     <div class="job">
-      <h3>Business Analyst, PT Anabatic Technologies Tbk</h3>
+      <h3><img class="logo" src="logo-anabatic.png" alt="Anabatic logo" onerror="this.remove()">Business Analyst, PT Anabatic Technologies Tbk</h3>
       <p class="meta">2014 - 2018</p>
       <ul>
-        <li>Managed core banking projects for major banks (e.g., BCA, BSM) using Temenos T24.</li>
+        <li>Managed core banking projects for six banks, including Bank Central Asia, Bank Syariah Mandiri, BTPN Syariah, Bank Sumitomo Mitsui Indonesia, BRI Syariah, and Bank Bukopin, using Temenos T24 to configure and customize funding products such as savings, time deposits, RTGS, and clearing.</li>
+        <li>Worked on Indonesia Model Bank, an internal MVP of common funding features that could be offered to Indonesian banks, so that after winning a tender the team could configure client requirements instead of building from scratch.</li>
         <li>Translated complex business needs into high-level conceptual designs and scalable technical specifications.</li>
+        <li>Tested developed systems before hand-over so they ran smoothly during user acceptance testing (UAT).</li>
       </ul>
+      <div class="bank-logos">
+        <img class="logo" src="logo-bca.png" alt="Bank Central Asia" onerror="this.remove()">
+        <img class="logo" src="logo-bsm.png" alt="Bank Syariah Mandiri" onerror="this.remove()">
+        <img class="logo" src="logo-btpn-syariah.png" alt="BTPN Syariah" onerror="this.remove()">
+        <img class="logo" src="logo-smbc.png" alt="Bank Sumitomo Mitsui Indonesia" onerror="this.remove()">
+        <img class="logo" src="logo-bri-syariah.png" alt="BRI Syariah" onerror="this.remove()">
+        <img class="logo" src="logo-bukopin.png" alt="Bank Bukopin" onerror="this.remove()">
+      </div>
     </div>
   </section>
 
+  </div>
+  <aside>
   <section>
     <h2>Expertise</h2>
     <ul class="skills">
@@ -152,11 +198,27 @@
 
   <section>
     <h2>Tools</h2>
+
+    <p class="meta">Testing &amp; automation</p>
     <ul class="skills">
-      <li>Postman</li>
-      <li>Mocha &amp; Chai</li>
-      <li>Playwright</li>
-      <li>AI-assisted test automation</li>
+      <li>Playwright</li><li>WebdriverIO</li><li>Mocha</li><li>Chai</li><li>Postman</li>
+      <li>SoapUI</li><li>Swagger</li><li>Allure</li><li>TestRail</li><li>AI-assisted test automation</li>
+    </ul>
+
+    <p class="meta" style="margin-top:14px">Programming &amp; databases</p>
+    <ul class="skills">
+      <li>JavaScript</li><li>TypeScript</li><li>SQL</li><li>MongoDB</li><li>Node.js (npm)</li><li>Visual Studio Code</li>
+    </ul>
+
+    <p class="meta" style="margin-top:14px">Project management &amp; collaboration</p>
+    <ul class="skills">
+      <li>Jira</li><li>Trello</li><li>Notion</li><li>Miro</li><li>Bitbucket</li><li>GitHub</li>
+    </ul>
+
+    <p class="meta" style="margin-top:14px">Design, low-code &amp; banking systems</p>
+    <ul class="skills">
+      <li>Figma</li><li>Draw.io</li><li>Google Stitch</li><li>UX Magic AI</li>
+      <li>OutSystems</li><li>Android Studio</li><li>AS400</li>
     </ul>
   </section>
 
@@ -175,7 +237,7 @@
     <h2>Education</h2>
     <div class="job">
       <h3>Bachelor's Degree in English Literature</h3>
-      <p class="meta">Sekolah Tinggi Bahasa Asing, 2015 - 2019</p>
+      <p class="meta">Sekolah Tinggi Bahasa Asing, 2015 - 2019 (completed while working full-time)</p>
     </div>
     <div class="job">
       <h3>Data Analytics Certificate</h3>
@@ -183,6 +245,7 @@
     </div>
   </section>
 
+</aside>
 </main>
 </body>
 </html>
