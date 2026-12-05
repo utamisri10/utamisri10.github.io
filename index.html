@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- EDIT: judul tab browser -->
+<title>Nama Kamu - QA Engineer</title>
+<style>
+  :root {
+    --ink: #1f2933;
+    --muted: #5b6770;
+    --line: #dde2e6;
+    --accent: #0f766e;
+    --bg: #ffffff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+  }
+  main { max-width: 720px; margin: 0 auto; padding: 48px 20px 64px; }
+  h1, h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 700; }
+  h1 { font-size: 2.2rem; margin: 0 0 4px; }
+  h2 { font-size: 1.25rem; margin: 40px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+  h3 { font-size: 1rem; margin: 0; }
+  .role { color: var(--accent); font-size: 1.1rem; margin: 0 0 12px; }
+  .contact { color: var(--muted); font-size: 0.95rem; }
+  .contact a { color: var(--accent); }
+  .job { margin-bottom: 22px; }
+  .meta { color: var(--muted); font-size: 0.9rem; margin: 0 0 6px; }
+  ul { margin: 6px 0 0; padding-left: 20px; }
+  li { margin-bottom: 4px; }
+  .skills { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; list-style: none; }
+  .skills li { border: 1px solid var(--line); border-radius: 6px; padding: 3px 10px; font-size: 0.9rem; margin: 0; }
+  .button {
+    display: inline-block; margin-top: 16px; padding: 8px 16px;
+    background: var(--accent); color: #fff; text-decoration: none; border-radius: 6px; font-size: 0.95rem;
+  }
+  .button:focus-visible, a:focus-visible { outline: 3px solid #f59e0b; outline-offset: 2px; }
+  @media print { .button { display: none; } main { padding-top: 0; } }
+</style>
+</head>
+<body>
+<main>
+
+  <!-- ===== BAGIAN 1: NAMA & KONTAK. Ganti teks di antara tanda > dan < ===== -->
+  <header>
+    <h1>Nama Kamu</h1>
+    <p class="role">Software Quality Assurance Engineer</p>
+    <p class="contact">
+      Bekasi, Indonesia<br>
+      <a href="mailto:emailkamu@gmail.com">emailkamu@gmail.com</a><br>
+      <a href="https://www.linkedin.com/in/usernamekamu">linkedin.com/in/usernamekamu</a>
+    </p>
+    <!-- Hapus tombol ini kalau belum punya file PDF. Kalau punya, upload PDF dengan nama cv.pdf -->
+    <a class="button" href="cv.pdf">Download PDF</a>
+  </header>
+
+  <!-- ===== BAGIAN 2: RINGKASAN. Tulis 2-3 kalimat tentang dirimu ===== -->
+  <section>
+    <h2>Summary</h2>
+    <p>
+      QA engineer with X years of experience testing web and mobile applications.
+      Skilled in writing test cases, reporting bugs clearly, and working with
+      developers to release stable products. Looking for opportunities abroad.
+    </p>
+  </section>
+
+  <!-- ===== BAGIAN 3: PENGALAMAN. Salin blok <div class="job"> untuk menambah pekerjaan ===== -->
+  <section>
+    <h2>Experience</h2>
+
+    <div class="job">
+      <h3>QA Engineer, Nama Perusahaan</h3>
+      <p class="meta">Jan 2022 - Present, Jakarta</p>
+      <ul>
+        <li>Found and reported X critical bugs before release.</li>
+        <li>Wrote and ran test cases for X features across web and mobile.</li>
+        <li>Reduced regression testing time by X%.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <h3>Jabatan, Nama Perusahaan Sebelumnya</h3>
+      <p class="meta">Jan 2020 - Dec 2021, Kota</p>
+      <ul>
+        <li>Tulis pencapaian dengan angka kalau bisa.</li>
+        <li>Satu baris = satu hal yang kamu capai.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== BAGIAN 4: SKILL. Satu <li> = satu skill ===== -->
+  <section>
+    <h2>Skills</h2>
+    <ul class="skills">
+      <li>Manual Testing</li>
+      <li>Test Case Design</li>
+      <li>Bug Reporting</li>
+      <li>Jira</li>
+      <li>Postman (API Testing)</li>
+      <li>SQL (basic)</li>
+    </ul>
+  </section>
+
+  <!-- ===== BAGIAN 5: PENDIDIKAN ===== -->
+  <section>
+    <h2>Education</h2>
+    <div class="job">
+      <h3>Nama Universitas</h3>
+      <p class="meta">S1 Teknik Informatika, 2016 - 2020</p>
+    </div>
+  </section>
+
+  <!-- ===== BAGIAN 6: BAHASA ===== -->
+  <section>
+    <h2>Languages</h2>
+    <ul>
+      <li>Indonesian: native</li>
+      <li>English: working proficiency</li>
+    </ul>
+  </section>
+
+</main>
+</body>
+</html>
