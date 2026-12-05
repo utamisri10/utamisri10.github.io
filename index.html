@@ -3,8 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- EDIT: judul tab browser -->
-<title>Nama Kamu - QA Engineer</title>
+<title>Sri Utami - Software Quality Assurance</title>
 <style>
   :root {
     --ink: #1f2933;
@@ -31,6 +30,8 @@
   .contact a { color: var(--accent); }
   .job { margin-bottom: 22px; }
   .meta { color: var(--muted); font-size: 0.9rem; margin: 0 0 6px; }
+  h4 { font-size: 0.95rem; margin: 0; }
+  .project { margin: 16px 0 0; padding-left: 14px; border-left: 2px solid var(--line); }
   ul { margin: 6px 0 0; padding-left: 20px; }
   li { margin-bottom: 4px; }
   .skills { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; list-style: none; }
@@ -46,82 +47,140 @@
 <body>
 <main>
 
-  <!-- ===== BAGIAN 1: NAMA & KONTAK. Ganti teks di antara tanda > dan < ===== -->
   <header>
-    <h1>Nama Kamu</h1>
-    <p class="role">Software Quality Assurance Engineer</p>
+    <h1>Sri Utami</h1>
+    <p class="role">Software Quality Assurance</p>
     <p class="contact">
       Bekasi, Indonesia<br>
-      <a href="mailto:emailkamu@gmail.com">emailkamu@gmail.com</a><br>
-      <a href="https://www.linkedin.com/in/usernamekamu">linkedin.com/in/usernamekamu</a>
+      <a href="mailto:sriutami.ibrahim@gmail.com">sriutami.ibrahim@gmail.com</a><br>
+      <a href="https://www.linkedin.com/in/sri-utami-a3210b109/">linkedin.com/in/sri-utami-a3210b109</a>
     </p>
-    <!-- Hapus tombol ini kalau belum punya file PDF. Kalau punya, upload PDF dengan nama cv.pdf -->
-    <a class="button" href="cv.pdf">Download PDF</a>
+    <a class="button" href="CV_Sri_Utami_2026.pdf">Download PDF</a>
   </header>
 
-  <!-- ===== BAGIAN 2: RINGKASAN. Tulis 2-3 kalimat tentang dirimu ===== -->
   <section>
     <h2>Summary</h2>
     <p>
-      QA engineer with X years of experience testing web and mobile applications.
-      Skilled in writing test cases, reporting bugs clearly, and working with
-      developers to release stable products. Looking for opportunities abroad.
+      Quality Assurance professional with over 10 years of experience in the Banking,
+      Multifinance, and Insurance sectors, including 6 years in Software Quality Assurance
+      and 4 years as a Business Analyst. Experienced in end-to-end testing of loan systems,
+      API test automation (Postman, Mocha, Chai), and AI-assisted front-end automation
+      (Playwright). Holds a Bachelor's degree in English Literature.
     </p>
   </section>
 
-  <!-- ===== BAGIAN 3: PENGALAMAN. Salin blok <div class="job"> untuk menambah pekerjaan ===== -->
   <section>
     <h2>Experience</h2>
 
     <div class="job">
-      <h3>QA Engineer, Nama Perusahaan</h3>
-      <p class="meta">Jan 2022 - Present, Jakarta</p>
+      <h3>PT Moladin</h3>
+      <p class="meta">May 2022 - Present</p>
+
+      <div class="project">
+        <h4>SQA Tester, Dana Tunai (cash loan application)</h4>
+        <ul>
+          <li>Tested an application that lets agents submit cash loan requests secured by a car and manage their own incentive settings.</li>
+        </ul>
+      </div>
+
+      <div class="project">
+        <h4>SQA Engineer, Loan Origination System (car collateral)</h4>
+        <ul>
+          <li>Tested the full car-collateral loan flow: application, underwriting, installment calculator, disbursement, and integration with the loan management system.</li>
+          <li>Introduced backend test automation: built API collections in Postman and ran them with Mocha and Chai, asserting on API responses such as status 200.</li>
+          <li>Automation output includes the cURL requests and the responses received, which serve as test evidence.</li>
+        </ul>
+      </div>
+
+      <div class="project">
+        <h4>SQA Engineer, Loan Product Pricing System</h4>
+        <ul>
+          <li>Owned testing of the pricing calculator that determines principal, interest, fees, and other loan components.</li>
+          <li>Automated the validation by comparing API response values against an auto-calculated spreadsheet; a test passes only when the values match exactly.</li>
+        </ul>
+      </div>
+
+      <div class="project">
+        <h4>SQA Engineer, Loan Origination System (property collateral)</h4>
+        <ul>
+          <li>Tested the property-collateral loan flow: application, underwriting, appraisal integration, installment calculator, disbursement, and integration with the loan management system.</li>
+          <li>Designed backend API automation and added AI-assisted front-end automation: wrote test scenarios in Markdown (.md), had AI generate Playwright test specs from them, and ran the tests with video recordings of each run.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="job">
+      <h3>SQA Tester, PT AXA Financial Indonesia</h3>
+      <p class="meta">2020 - 2022</p>
       <ul>
-        <li>Found and reported X critical bugs before release.</li>
-        <li>Wrote and ran test cases for X features across web and mobile.</li>
-        <li>Reduced regression testing time by X%.</li>
+        <li>Led maintenance and requirement assessment for insurance sales tools (DNA) and public information systems.</li>
+        <li>Performed functional and cross-platform (Android/iOS) testing to ensure a consistent user experience.</li>
       </ul>
     </div>
 
     <div class="job">
-      <h3>Jabatan, Nama Perusahaan Sebelumnya</h3>
-      <p class="meta">Jan 2020 - Dec 2021, Kota</p>
+      <h3>SQA Tester, PT Docotel Teknologi</h3>
+      <p class="meta">2018 - 2020</p>
       <ul>
-        <li>Tulis pencapaian dengan angka kalau bisa.</li>
-        <li>Satu baris = satu hal yang kamu capai.</li>
+        <li>Managed the full testing lifecycle for multiple government and multifinance applications.</li>
+        <li>Conducted root cause analysis on production issues to improve overall system reliability.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <h3>Business Analyst, PT Anabatic Technologies Tbk</h3>
+      <p class="meta">2014 - 2018</p>
+      <ul>
+        <li>Managed core banking projects for major banks (e.g., BCA, BSM) using Temenos T24.</li>
+        <li>Translated complex business needs into high-level conceptual designs and scalable technical specifications.</li>
       </ul>
     </div>
   </section>
 
-  <!-- ===== BAGIAN 4: SKILL. Satu <li> = satu skill ===== -->
   <section>
-    <h2>Skills</h2>
+    <h2>Expertise</h2>
     <ul class="skills">
-      <li>Manual Testing</li>
-      <li>Test Case Design</li>
-      <li>Bug Reporting</li>
-      <li>Jira</li>
-      <li>Postman (API Testing)</li>
-      <li>SQL (basic)</li>
+      <li>Core Banking &amp; Multifinance</li>
+      <li>Full Testing Lifecycle</li>
+      <li>Agile &amp; Waterfall Methodologies</li>
+      <li>Automation Testing</li>
+      <li>Business Analysis</li>
+      <li>Temenos T24</li>
+      <li>API Testing</li>
     </ul>
   </section>
 
-  <!-- ===== BAGIAN 5: PENDIDIKAN ===== -->
+  <section>
+    <h2>Tools</h2>
+    <ul class="skills">
+      <li>Postman</li>
+      <li>Mocha &amp; Chai</li>
+      <li>Playwright</li>
+      <li>AI-assisted test automation</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Strengths</h2>
+    <ul class="skills">
+      <li>Analytical Thinking</li>
+      <li>Attention to Detail</li>
+      <li>Project Management</li>
+      <li>Risk Assessment</li>
+      <li>Continuous Learning</li>
+    </ul>
+  </section>
+
   <section>
     <h2>Education</h2>
     <div class="job">
-      <h3>Nama Universitas</h3>
-      <p class="meta">S1 Teknik Informatika, 2016 - 2020</p>
+      <h3>Bachelor's Degree in English Literature</h3>
+      <p class="meta">Sekolah Tinggi Bahasa Asing, 2015 - 2019</p>
     </div>
-  </section>
-
-  <!-- ===== BAGIAN 6: BAHASA ===== -->
-  <section>
-    <h2>Languages</h2>
-    <ul>
-      <li>Indonesian: native</li>
-      <li>English: working proficiency</li>
-    </ul>
+    <div class="job">
+      <h3>Data Analytics Certificate</h3>
+      <p class="meta">RevoU Mini Course, 2022</p>
+    </div>
   </section>
 
 </main>
