@@ -26,7 +26,7 @@
   .role { color: var(--gold); font-size: 1.15rem; margin: 0 0 16px; }
   .contact { font-size: 0.95rem; margin: 0; color: #c9d6d2; }
   .contact a { color: #eef3f1; }
-  .button { display: inline-block; margin-top: 20px; padding: 9px 18px; background: var(--gold); color: var(--green); font-weight: 600; text-decoration: none; border-radius: 4px; font-size: 0.95rem; }
+  .button { border: 0; cursor: pointer; font-family: inherit; display: inline-block; margin-top: 20px; padding: 9px 18px; background: var(--gold); color: var(--green); font-weight: 600; text-decoration: none; border-radius: 4px; font-size: 0.95rem; }
   .photo { width: 128px; height: 128px; border-radius: 50%; object-fit: cover; margin-bottom: 18px; border: 3px solid var(--gold); }
   .facts { list-style: none; margin: 0; padding: 0; display: flex; gap: 0; flex-wrap: wrap; }
   .facts li { padding: 0 24px; border-left: 1px solid rgba(238,243,241,.25); max-width: 190px; font-size: 0.85rem; line-height: 1.4; color: #c9d6d2; margin: 0; }
@@ -72,7 +72,22 @@
     .col-main .job { padding-left: 18px; }
     .logo { height: 26px; }
   }
-  @media print { .button { display: none; } .hero { background: none; color: var(--ink); } .hero a, .contact { color: var(--ink); } .facts b, .role { color: var(--accent); } }
+  @media print {
+    @page { size: A4; margin: 12mm; }
+    body { background: #fff; font-size: 10.5pt; line-height: 1.5; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .button { display: none; }
+    .hero { background: none; color: var(--ink); border-bottom: 2px solid var(--gold); }
+    .hero-in { padding: 0 0 14px; }
+    .hero h1 { font-size: 2.2rem; }
+    .hero a, .contact { color: var(--ink); }
+    .facts b, .role { color: var(--accent); }
+    .facts li { color: var(--muted); border-left-color: var(--line); }
+    .layout { grid-template-columns: minmax(0, 1fr) 230px; gap: 28px; padding: 20px 0 0; }
+    section { margin-bottom: 22px; }
+    .col-main .job, .project, aside .job { break-inside: avoid; }
+    h2 { break-after: avoid; }
+    a.ext::after { content: none; }
+  }
 </style>
 </head>
 <body>
@@ -88,7 +103,7 @@
       <a href="mailto:sriutami.ibrahim@gmail.com">sriutami.ibrahim@gmail.com</a><br>
       <a href="https://www.linkedin.com/in/sri-utami-a3210b109/" target="_blank" rel="noopener noreferrer">LinkedIn profile</a>
     </p>
-    <a class="button" href="CV_Sri_Utami_2026.pdf" target="_blank" rel="noopener noreferrer">Download PDF</a>
+    <button type="button" class="button" onclick="window.print()">Download PDF</button>
     </div>
     <ul class="facts">
       <li><b>12</b>years in banking, multifinance, and insurance</li>
