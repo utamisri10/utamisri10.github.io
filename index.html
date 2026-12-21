@@ -81,11 +81,17 @@
     .hero h1 { font-size: 2.2rem; }
     .hero a, .contact { color: var(--ink); }
     .facts b, .role { color: var(--accent); }
-    .facts li { color: var(--muted); border-left-color: var(--line); }
+    .facts { display: grid; grid-template-columns: 1fr 1fr 1fr 1.3fr; gap: 0; width: 100%; break-inside: avoid; }
+    .facts li, .facts li:first-child { max-width: none; padding: 0 10px; border-left: 1px solid var(--line); color: var(--muted); }
+    .facts li:first-child { padding-left: 0; border-left: 0; }
+    .facts b { font-size: 1.25rem; white-space: nowrap; }
     .layout { grid-template-columns: minmax(0, 1fr) 230px; gap: 28px; padding: 20px 0 0; }
     section { margin-bottom: 22px; }
-    .col-main .job, .project, aside .job { break-inside: avoid; }
-    h2 { break-after: avoid; }
+    .col-main .job { margin-left: 8px; }
+    .col-main .job li, .project, aside .job { break-inside: avoid; }
+    .job h3, .job .meta, h4 { break-after: avoid; }
+    h2 { break-after: avoid; break-inside: avoid; }
+    .col-main section:nth-of-type(3) .job { break-inside: avoid; }
     a.ext::after { content: none; }
   }
 </style>
@@ -147,9 +153,18 @@
       </ul>
 
       <div class="project">
-        <h4>SQA Tester, Cash Loan Application</h4>
+        <h4>SQA Engineer, Property Collateral (Loan Origination System)</h4>
         <ul>
-          <li>Tested an application that lets agents submit cash loan requests secured by a car and manage their own incentive settings.</li>
+          <li>Tested the property-collateral loan flow: application, underwriting, appraisal integration, installment calculator, disbursement, and integration with the loan management system.</li>
+          <li>Designed backend API automation and added AI-assisted front-end automation: wrote test scenarios in Markdown (.md), had AI generate Playwright test specs from them, and ran the tests with video recordings of each run. The front-end automation covers all 20 stages (forms) of the end-to-end application process.</li>
+        </ul>
+      </div>
+
+      <div class="project">
+        <h4>SQA Engineer, Loan Product Pricing System</h4>
+        <ul>
+          <li>Owned testing of the pricing calculator that determines principal, interest, fees, and other loan components.</li>
+          <li>Automated the validation by comparing API response values against an auto-calculated spreadsheet; a test passes only when the values match exactly.</li>
         </ul>
       </div>
 
@@ -163,18 +178,9 @@
       </div>
 
       <div class="project">
-        <h4>SQA Engineer, Loan Product Pricing System</h4>
+        <h4>SQA Tester, Cash Loan Application</h4>
         <ul>
-          <li>Owned testing of the pricing calculator that determines principal, interest, fees, and other loan components.</li>
-          <li>Automated the validation by comparing API response values against an auto-calculated spreadsheet; a test passes only when the values match exactly.</li>
-        </ul>
-      </div>
-
-      <div class="project">
-        <h4>SQA Engineer, Property Collateral (Loan Origination System)</h4>
-        <ul>
-          <li>Tested the property-collateral loan flow: application, underwriting, appraisal integration, installment calculator, disbursement, and integration with the loan management system.</li>
-          <li>Designed backend API automation and added AI-assisted front-end automation: wrote test scenarios in Markdown (.md), had AI generate Playwright test specs from them, and ran the tests with video recordings of each run. The front-end automation covers all 20 stages (forms) of the end-to-end application process.</li>
+          <li>Tested an application that lets agents submit cash loan requests secured by a car and manage their own incentive settings.</li>
         </ul>
       </div>
     </div>
@@ -225,6 +231,7 @@
       <h3>Personal Portfolio Website</h3>
       <p class="meta">2026 &middot; Independent project</p>
       <p>Built and published my own online portfolio using HTML and GitHub Pages, working with Claude to explore practical ways of using AI in everyday work.</p>
+      <p><a class="ext" href="https://utamisri10.github.io/" target="_blank" rel="noopener noreferrer">View CV website</a> &middot; <a class="ext" href="https://utamisri10.github.io/portfolio/#overview" target="_blank" rel="noopener noreferrer">View portfolio</a></p>
     </div>
 
     <div class="job">
